@@ -1,0 +1,325 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================================================== */
+/*  GOOGLE FONTS — Cairo (Arabic-optimized, premium sans-serif)               */
+/* ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ========================================================================== */
+/*  UNIFIED DESIGN TOKENS                                                     */
+/* ========================================================================== */
+:root {
+  /* Backgrounds */
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-overlay: rgba(15, 23, 42, 0.5);
+
+  /* Surfaces */
+  --surface-1: #ffffff;
+  --surface-2: #f1f5f9;
+  --surface-3: #e2e8f0;
+
+  /* Text */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --text-on-primary: #ffffff;
+
+  /* Brand — Wanas Signature Warm Gold */
+  --primary: #C19A6B;
+  --primary-hover: #A67B5B;
+  --primary-light: #fdfaf6;
+  --primary-soft: rgba(193, 154, 107, 0.1);
+  --primary-rgb: 193, 154, 107;
+
+  /* Semantic */
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --info: #0ea5e9;
+
+  /* Structure */
+  --border-color: #e2e8f0;
+  --radius-sm: 0.75rem;
+  --radius-md: 1.25rem;
+  --radius-lg: 2rem;
+  --radius-xl: 3rem;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 12px 24px -4px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 24px 48px -12px rgba(0, 0, 0, 0.15);
+}
+
+.dark {
+  /* Backgrounds */
+  --bg-primary: #0a0b0e;
+  --bg-secondary: #111318;
+  --bg-elevated: #1a1d24;
+  --bg-overlay: rgba(0, 0, 0, 0.8);
+
+  /* Surfaces */
+  --surface-1: #111318;
+  --surface-2: #1a1d24;
+  --surface-3: #242830;
+
+  /* Text */
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #475569;
+  --text-on-primary: #ffffff;
+
+  /* Brand — Lighter gold for dark bg readability */
+  --primary: #d4ae83;
+  --primary-hover: #c49a6e;
+  --primary-light: rgba(212, 174, 131, 0.08);
+  --primary-soft: rgba(212, 174, 131, 0.12);
+  --primary-rgb: 212, 174, 131;
+
+  /* Structure */
+  --border-color: #1e293b;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 12px 24px -4px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 24px 48px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* ========================================================================== */
+/*  BASE STYLES                                                               */
+/* ========================================================================== */
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+    'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ========================================================================== */
+/*  INTERACTIVE ELEMENTS — Global Hover & Transition Enhancement              */
+/* ========================================================================== */
+
+/* Smooth transitions on all interactive elements */
+button,
+a,
+[role="button"],
+input,
+select,
+textarea,
+label {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Buttons — lift + glow on hover */
+button:not(:disabled):hover,
+[role="button"]:not(:disabled):hover {
+  filter: brightness(1.05);
+}
+
+button:not(:disabled):active,
+[role="button"]:not(:disabled):active {
+  transform: scale(0.97);
+  filter: brightness(0.95);
+}
+
+/* Links & clickable text */
+a:hover {
+  color: var(--primary);
+}
+
+/* Inputs — subtle glow on focus */
+input:focus,
+select:focus,
+textarea:focus {
+  box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.12);
+}
+
+/* Cards & containers with onClick — subtle lift */
+[class*="cursor-pointer"]:hover,
+[class*="hover\\:shadow"]:hover {
+  transform: translateY(-1px);
+}
+
+/* Disabled state */
+button:disabled,
+[role="button"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  filter: grayscale(30%);
+}
+
+/* Smooth text selection color */
+::selection {
+  background: rgba(var(--primary-rgb), 0.2);
+  color: var(--text-primary);
+}
+
+/* ========================================================================== */
+/*  COMPONENT LAYER                                                           */
+/* ========================================================================== */
+@layer components {
+
+  /* Glassmorphism — Light */
+  .glass {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  /* Glassmorphism — Dark */
+  .dark .glass,
+  .glass-dark {
+    background: rgba(17, 19, 24, 0.8);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+}
+
+/* ========================================================================== */
+/*  UTILITY LAYER                                                             */
+/* ========================================================================== */
+@layer utilities {
+
+  /* Hide scrollbar */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Print utilities */
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+  }
+
+  /* Text gradient */
+  .text-gradient {
+    background: linear-gradient(135deg, #f8fafc, #94a3b8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Premium gradient */
+  .premium-gradient {
+    background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+  }
+}
+
+/* ========================================================================== */
+/*  ANIMATIONS                                                                */
+/* ========================================================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-5px);
+  }
+
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-shake {
+  animation: shake 0.3s ease-in-out;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ========================================================================== */
+/*  CUSTOM SCROLLBAR                                                          */
+/* ========================================================================== */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
